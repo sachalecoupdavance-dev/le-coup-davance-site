@@ -1,0 +1,8 @@
+# Le Coup d'Avance — migration OVH, pages sans extension
+DirectoryIndex index.html
+Options -Indexes -MultiViews
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([A-Za-z0-9_-]+)/?$ $1.html [L]
