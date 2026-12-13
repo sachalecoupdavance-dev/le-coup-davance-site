@@ -7,9 +7,7 @@ const mode=ttc?'TTC':'HT';$('price').textContent=money(monthly)+' / mois '+mode;
 if(kind==='sols'){populate('zones',200,1);populate('hotQty',1,0,0);populate('kitQty',1,0,0)}else populate('robots',50,1);
 document.querySelectorAll('#quote select,#quote input').forEach(el=>{el.addEventListener('change',render);el.addEventListener('input',render)});$('lead').addEventListener('submit',e=>{e.preventDefault();if(!validLead()||$('website').value)return;unlocked=true;$('clientName').textContent=$('leadFirstName').value+' — '+$('leadCity').value;render();$('gate').hidden=true;$('quote-result').hidden=false;if($('sim-controls'))$('sim-controls').hidden=false;sendEstimate();});$('ttc').onclick=()=>{document.querySelector('[data-tax=ttc]').click()};$('ht').onclick=()=>{document.querySelector('[data-tax=ht]').click()};$('print').onclick=()=>window.print();render();
 
-
 window.addEventListener("taxchange",e=>{ttc=e.detail!=="ht";render()});
-
 
 function validLead(){
  const email=$('leadEmail');email.value=email.value.trim();
@@ -42,6 +40,4 @@ $('email-update').addEventListener('click',sendEstimate);
 $('edit-contact').addEventListener('click',()=>{$('gate').hidden=false;$('leadFirstName').focus();});
 for(const id of ['leadFirstName','leadName','leadCity','leadEmail'])$(id).addEventListener('input',()=>$(id).setCustomValidity(''));
 
-
 if(kind==='sols'){$('organization').addEventListener('change',()=>{$('zones').value=$('organization').value;render()});$('zones').addEventListener('change',()=>{$('organization').value=String(Math.min(3,Number($('zones').value)))});}
-
